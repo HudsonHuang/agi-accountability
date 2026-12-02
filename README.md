@@ -6,6 +6,11 @@
 
 **Paper:** [not-a-competitor.pdf](not-a-competitor.pdf), 10 pages. Zhongyi Huang, November 2026.
 **Source:** [src/](src/), LaTeX and figures. **License:** CC BY 4.0.
+**Status:** preprint, not peer reviewed. Version 1, 17 November 2026.
+
+## Abstract
+
+> AI systems produce results their users cannot check. Institutions respond by containing the damage rather than understanding the system. This paper argues that comprehension is upstream of both verification and accountability, that a trained model is a compression of the world produced by a transform nobody wrote down, and that demonstrated comprehension should become the price of limited liability.
 
 ## The situation
 
@@ -66,6 +71,12 @@ The reflex says that if the machine finds the regularities, the human role shrin
 AGI is not a competitor. It is closer to the body medicine studied before it had anatomy: effective, opaque, and impossible to improve beyond trial and error until somebody builds the instruments. Positional notation, the telescope, calculus, and formal proof each looked impossible from the near side.
 
 What we extract, and whether we build the means to extract it while extraction is still cheap, decides whether the next century inherits a lamp or a body of knowledge.
+
+## Objections
+
+The paper answers four: that comprehension requirements slow deployment, that models can explain themselves, that audits gatekeep, and that the instruments rot into paperwork. The last one it concedes in part. The digestion quota is the instrument most likely to decay, which is why it is bound to the audit.
+
+The test it sets for itself is whether an instrument changes what someone can be held to. A record someone can be questioned about is not a filing.
 
 ## Files
 
