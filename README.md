@@ -1,6 +1,6 @@
 # Not a Competitor: Learning from AGI Without Trusting It
 
-**Learning from AGI without trusting it.** A paper about how people and these systems are supposed to get along, and why the answer is comprehension rather than containment or trust.
+A paper about how people and these systems are supposed to get along, and why the answer is comprehension rather than containment or trust.
 
 *English | [中文](README.zh-CN.md)*
 
