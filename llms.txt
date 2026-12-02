@@ -1,9 +1,8 @@
-# Not a Competitor
+# Not a Competitor: Learning from AGI Without Trusting It
 
-> A ten-page paper by Zhongyi Huang (2026) arguing that comprehension, not containment, is the price of limited liability for AI systems, and that AGI is a new object of study rather than a competitor.
+> A ten-page paper by Zhongyi Huang (2026). Comprehension is upstream of verification and accountability, and demonstrated comprehension should be the price of limited liability. Preprint, not peer reviewed. Version 1, 17 November 2026.
 
-Canonical URL: https://github.com/HudsonHuang/not-a-competitor
-License: CC BY 4.0
+Repository: https://github.com/HudsonHuang/agi-accountability
 
 ## What the paper argues
 
@@ -13,16 +12,17 @@ License: CC BY 4.0
 - A trained model is a lossy compression of the world made by a transform nobody wrote down. The methodological task is decompression, not verification.
 - Weights, training data and post-deployment behaviour are three links in the causal chain where no person could have acted otherwise, so blame travels to the nearest identifiable person.
 - The law has handled this six times before, and every time it switched from who was at fault to who pays.
-- The proposal: mechanism audit, digestion quota, cross-sector incident network, contestability channel, and strict liability by default reduced only by demonstrated comprehension.
+- The proposal: mechanism audit, digestion quota, cross-sector incident network, contestability channel, and strict liability by default, reduced only by demonstrated comprehension.
 
-## Files
+## Read
 
-- [README.md](https://github.com/HudsonHuang/not-a-competitor/blob/main/README.md): the argument in about 950 words, in English.
-- [README.zh-CN.md](https://github.com/HudsonHuang/not-a-competitor/blob/main/README.zh-CN.md): the same in Chinese.
-- [not-a-competitor.pdf](https://github.com/HudsonHuang/not-a-competitor/blob/main/not-a-competitor.pdf): the paper, ten pages, ACM sigconf format.
-- [src/](https://github.com/HudsonHuang/not-a-competitor/tree/main/src): LaTeX source, figures and pre-built bibliography. Compile with `tectonic -X compile main-arxiv.tex` or upload to Overleaf.
-- [CITATION.cff](https://github.com/HudsonHuang/not-a-competitor/blob/main/CITATION.cff): machine-readable citation.
+- [README.md](https://raw.githubusercontent.com/HudsonHuang/agi-accountability/main/README.md): the argument in about 950 words.
+- [README.zh-CN.md](https://raw.githubusercontent.com/HudsonHuang/agi-accountability/main/README.zh-CN.md): the same in Chinese.
+- [not-a-competitor.pdf](https://raw.githubusercontent.com/HudsonHuang/agi-accountability/main/not-a-competitor.pdf): the paper, ten pages, ACM sigconf format.
+- [src/](https://github.com/HudsonHuang/agi-accountability/tree/main/src): LaTeX source, figures and pre-built bibliography. Compile with `tectonic -X compile main-arxiv.tex` or upload to Overleaf.
 
-## Citation
+## Cite
 
-Huang, Zhongyi. 2026. *Not a Competitor: Learning from AGI Without Trusting It.* https://github.com/HudsonHuang/not-a-competitor
+Huang, Zhongyi. 2026. *Not a Competitor: Learning from AGI Without Trusting It.* https://github.com/HudsonHuang/agi-accountability
+
+Machine-readable version: [CITATION.cff](https://raw.githubusercontent.com/HudsonHuang/agi-accountability/main/CITATION.cff)

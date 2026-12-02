@@ -1,4 +1,4 @@
-# Not a Competitor
+# Not a Competitor: Learning from AGI Without Trusting It
 
 **Learning from AGI without trusting it.** A paper about how people and these systems are supposed to get along, and why the answer is comprehension rather than containment or trust.
 
@@ -14,7 +14,7 @@
 
 ## The situation
 
-AI systems produce results their users cannot check, and institutions have responded by containing the damage rather than understanding the system. A scoped credential, a delayed delete, a restored snapshot. Each is a rational control. None of them produces knowledge, and in each incident the explanation arrived after the fact, because nobody had a reason to produce it before.
+AI systems produce results their users cannot check, and institutions have responded by containing the damage rather than understanding the system. A scoped credential, a delayed delete, a restored snapshot. Each is a rational control. None of them produces knowledge, and in each incident the account arrived after the fact. Nobody had a reason to produce a checkable one before.
 
 Containment comes in two familiar forms. Treat the system as weather and build buffers, which turns a political question into a technical one and leaves it unanswered. Or try to verify the output, which runs into the limit that occupies most of the paper: verification needs a specification, and a specification needs someone who knows what to check.
 
@@ -66,7 +66,7 @@ The rule: strict liability by default, reduced only by demonstrated comprehensio
 
 ## Why the title
 
-The reflex says that if the machine finds the regularities, the human role shrinks to transcription. The arithmetic is wrong. Automating production creates the demand for comprehension, because output nobody can digest is not usable output. Programmers already write less code and spend more time deciding what should exist, whether it works, and why.
+The reflex says that if the machine finds the regularities, the human role shrinks to transcription. The arithmetic is wrong. Automating production creates the demand for comprehension, because output nobody can digest is not usable output. Writing code is becoming the cheap part. Deciding what should exist, whether it works, and why is not.
 
 AGI is not a competitor. It is closer to the body medicine studied before it had anatomy: effective, opaque, and impossible to improve beyond trial and error until somebody builds the instruments. Positional notation, the telescope, calculus, and formal proof each looked impossible from the near side.
 
