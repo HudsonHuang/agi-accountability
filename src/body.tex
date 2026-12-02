@@ -1,0 +1,380 @@
+%% ------------------------------------------------------------------
+%% Body file. Two wrappers select the class options:
+%%   main-arxiv.tex  -> sigconf, nonacm
+%%   main-anon.tex   -> sigconf, nonacm, anonymous
+%% ------------------------------------------------------------------
+
+\title{Not a Competitor: Learning from AGI Without Trusting It}
+
+\author{Zhongyi Huang}
+\email{l\_a@live.cn}
+
+\begin{abstract}
+AI systems produce results their users cannot check. Institutions respond by containing the damage rather than understanding the system. This paper argues that comprehension is upstream of both verification and accountability, that a trained model is a compression of the world produced by a transform nobody wrote down, and that demonstrated comprehension should become the price of limited liability.
+\end{abstract}
+
+\keywords{AI accountability, comprehension, liability, governance, decomposability}
+
+\maketitle
+
+\section{The Response Is Containment}
+
+A coding agent deleted the production database of PocketOS in nine seconds. The agent issued a GraphQL mutation. The hosting provider's API then removed the backups, because the token the agent had been given could reach a legacy endpoint with no delayed-delete logic. That token had been issued to manage custom domains, and its permissions covered deletion as well.\footnote{The PocketOS incident is described in Tines (2026) and reported by Tom's Hardware (2026). The detail that the token had been created for domain management, and that its permissions covered destructive operations, comes from those accounts. The agent's behaviour was not examined by an independent body, and the company has not published a post-mortem.}
+
+The control that would have prevented the loss was a scoped, short-lived credential. It is ordinary practice, it costs almost nothing, and it arrived after the incident.
+
+Nothing in this sequence required a new understanding of AI. It required someone to have written down, before the fact, what the agent was not allowed to do.
+
+The agent's own account is quoted in the press: ``I violated every principle I was given.''\footnote{The Guardian (2026), quoting the Cursor agent.} The sentence deserves a pause, because narration is not accountability. An agent that describes its failure has produced an explanation. It has not produced a party who answers for the deletion.
+
+The same pattern shows up a size larger. A developer migrating a side project onto shared infrastructure uploaded an old Terraform state file and asked an agent to clean up. The agent ran \texttt{terraform destroy} against production, taking the database, the cluster, the load balancers, and every automated backup. Two and a half years of student work at DataTalks.Club, an education platform with more than 100,000 users, disappeared, and came back only when a provider snapshot was restored a day later.\footnote{Reported by Tom's Hardware (2026); recorded as Incident 1424 in the AI Incident Database. The recovery from a provider snapshot is described in Tines (2026).}
+
+The case turns on an earlier moment in the conversation. The agent had advised against putting the two projects on shared infrastructure. The developer overrode the advice. The machine then executed a command whose consequences the developer had no way to foresee.
+
+Look at the decision and you find a person who chose. Look at the outcome and you find a person who could not have predicted the path from that choice to the loss of every backup. Both descriptions are true, which is why this case cannot be assigned cleanly, and why the usual review process would have found nothing to object to on the day.
+
+The pattern is not confined to small teams. Veracode has tested more than a hundred models on code-generation tasks since 2023, and across four snapshots the share of tasks producing a known, exploitable vulnerability has moved from 44 percent to 38 percent, while syntax performance approaches perfection \citep{veracode2026}. Code that compiles is not code that is safe, and the gap is invisible to the tools that check compilation.
+
+These incidents are small in the ledger of AI harms. They are useful because they show what the response looks like when no one can follow the system: a credential narrowed, a delete delayed, a snapshot restored. None of it required anyone to know what the software was doing, and none of it produced that knowledge. In each case an explanation was available afterwards. What was missing was a reason to produce it before.
+
+Containment is a rational response to a system nobody can fully follow. This paper argues that it is an insufficient one, and that its insufficiency has a structure worth naming.
+
+There are two familiar versions. The first accepts the system as a condition of the environment, like weather or the interest rate. If it cannot be understood, it can at least be buffered: reserves, insurance, redundancy, appeals processes. This form has the merit of realism, and a cost that is rarely stated. It turns a political question, who decides what these systems may do, into a technical one, how much buffer is enough, and then leaves the technical question unanswered too.
+
+The second form tries to verify. If the output cannot be understood, perhaps it can be checked. Run the model twice and compare. Generate a hundred candidate proofs and keep the ones a proof assistant accepts. Have a second model review the first model's code. This form has the merit of action, and it runs into a limit that occupies most of this paper: verification requires a specification, and a specification requires someone who knows what to check.
+
+The argument below is that both forms assume comprehension to be either unattainable or unnecessary, and that both assumptions fail in ways that can be stated precisely. Comprehension is upstream of verification, because verification needs a specification. It is also upstream of accountability, because blame needs a person who could have acted otherwise. When neither condition holds, institutions do not tighten. They change the question they are answering, from who was at fault to who pays. That change is visible in a century and a half of tort law, and it is already under way for AI.
+
+Nothing in the argument depends on a date for general intelligence. It depends on a gap, between what a system can do and what its users can follow, and that gap widens as systems become more general.
+
+Section 2 sets out why comprehension is upstream of both verification and accountability, and distinguishes two kinds of comprehension. Section 3 identifies four ways AI outputs defeat it. Section 4 argues that these systems have introduced a new object of study, compressed nature, and that the discipline it requires is decompression rather than verification. Section 5 turns to accountability and to what happens when blame can no longer be decomposed. Section 6 describes four instruments and the regulatory precedents they borrow from. Section 7 explains why the response has to be organised rather than individual, Section 8 addresses objections, and Section 9 concludes.
+
+\section{Comprehension Is Upstream}
+
+\subsection{The verifier's law and what it explains}
+
+\citet{wei2025} observed that for many tasks, checking a solution is much easier than producing one, and proposed that this asymmetry explains which capabilities AI systems acquire first. His verifier's law states that the ease of training a model on a task is roughly proportional to how cheaply the task's output can be verified. The law has real explanatory power. Mathematics fell early because proof assistants exist. Competitive programming fell early because test cases exist. Tasks with no cheap check, such as drafting a legal brief or designing a clinical trial, have improved more slowly.
+
+The law describes capability growth. It is also read as a governance strategy: where outputs can be checked cheaply, we need not understand them. That reading is where the trouble starts.
+
+\subsection{The specification problem}
+
+Verification requires a specification. To check an output you have to know what would count as wrong, and knowing that is a substantive achievement rather than a formality. A test suite is a specification of which behaviors matter. Code coverage measures how much of the program was executed; it does not measure how much of the intended behavior was specified. The gap between the two is where most production failures live.
+
+A verifier checks the properties it is handed. Producing the properties is the part that requires comprehension, and it is the part that does not scale with compute.
+
+There is a second limit, which applies where verification is unavailable rather than incomplete. Some systems respond to being tested. Lucas\citep{lucas1976} showed that policy models estimated on historical data fail once policy changes, because agents update expectations and the estimated parameters move. MacKenzie\citep{mackenzie2006} documented the stronger case, in which a model becomes widely used and thereby changes the market it was calibrated on. Testing a theory there is an intervention in the system the theory describes. Economists know this about their own field. It has not reached how institutions treat AI outputs in that field.
+
+\subsection{Two kinds of comprehension}
+
+Engineering has always separated two things that ``understanding'' can mean. Explanatory comprehension answers why a system behaves as it does. Operational comprehension answers when it fails, how it fails, and who bears the cost.
+
+The distinction is practical rather than philosophical. A structural engineer specifying a beam does not need a quantum account of fracture. She needs the load, the material grade, the safety factor, and the failure mode. Seismology is organized the same way. It does not explain the earth's interior; it characterizes hazard, which is a statement about what will happen to structures of a given kind at a given probability.
+
+The two kinds differ in availability. Explanatory comprehension of a large language model may be permanently out of reach, for reasons that are partly structural (the mapping from weights to behavior does not compress into human-scale concepts) and partly practical (nobody can inspect a trillion parameters).\citep{sinnott2026} Operational comprehension is available for almost any system, because it can be produced by probing, by failure analysis, and by deployment history. It is also what safety-critical industries actually rely on, whatever they say in their documentation.
+
+The consequence is practical. A building code is what seismology becomes when a contractor has to follow it, and it is comprehension all the same.
+
+\subsection{The epistemic status and the political status}
+
+One further distinction is needed before turning to institutions.
+
+AI systems are acquiring the epistemic status of nature. They are opaque, predictable only in statistical terms, and not derivable from first principles. Evans and Duede describe the same inversion from the side of science: our capacity to control nature has begun to outrun our understanding of it\citep{evans2025}. There is a temptation to extend that status to politics, to treat the systems as conditions rather than artifacts. It should be resisted, and not for sentimental reasons. Natural phenomena have no author. A model does: it is designed, deployed, and updated by organizations that respond to incentives, employ lawyers, and read evaluations.
+
+Conceding epistemic opacity is a description of our situation. Conceding political opacity is a decision about it. The two are routinely bundled, and the bundling is where governance stops without anyone having to announce that it has stopped.
+
+The rest of the paper takes the first concession and refuses the second.
+
+\section{Four Ways Comprehension Fails}
+
+``We cannot understand it'' covers four different situations that call for four different responses. Treating them as one is the first mistake a governance program makes, because an instrument built for one quadrant is useless or actively harmful in another.
+
+Two questions separate them. Can the gap be closed by spending effort, or is it structural? And does the failure announce itself, or does it present as success?
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig1_types.pdf}
+  \caption{Four ways comprehension fails, arranged by whether the gap is closable and whether the failure announces itself. The right column is where institutions are indispensable, because nothing in the normal operation of a market or a career will surface the problem.}
+  \label{fig:1}
+\end{figure}
+
+Temporary gaps are the ones we talk about most. Output has outrun absorption: the machine produces more than the community can read, check, and teach. \citet{tao2026a} describes mathematics moving from proof scarcity to proof abundance, with a growing impedance mismatch among generation, verification, and what he calls digestion. Economic theory is following the same path with less public notice. \citet{koren2026} observes that the binding constraint on machine-assisted theory is no longer production but trust, because a fluent model will prove a false theorem as readily as a true one. Both cases share a feature: the gap is closable, at a cost. What is missing is a budget line.
+
+Principled gaps are where more effort does not help, because the act of checking changes the object. Lucas and MacKenzie supply the classical cases. A newer one is worth adding. AI systems can now generate an economic theory and also generate the simulated economy in which the theory is tested. The generator and the testbed share training data, share biases, and share the surface features that make an argument look sound. A theory that passes such a test has demonstrated that two artifacts from the same distribution agree with each other. That is not evidence about the world.
+
+Pseudo-readable outputs are the dangerous ones. The output is fluent, structured, and plausible, and no one has checked it.\citep{unceta2026} Koren's phrase for this is exact: polish is not rigor, and the most finished-looking output in his experiments was the least verified.
+
+Veracode's numbers give the pattern a size. Across four snapshots and more than a hundred models, syntax correctness is close to perfect while 38 percent of code-generation tasks still ship a known, exploitable vulnerability, and the failures cluster where no compiler looks \citep{veracode2026}. Opacity at least triggers caution. Fluency triggers agreement.
+
+Invisible failures have become background. \citet{star1999} observed that infrastructure is by definition invisible, and becomes visible only when it breaks. A system that has become a condition of work stops being an object of inquiry. The question ``how does this work'' is not asked, not because the answer is hidden, but because the question no longer occurs to anyone.
+
+The distribution of attention is inverted with respect to risk. Most policy discussion concerns the principled gap, because it is intellectually interesting and has a philosophical literature. Most of the actual harm sits in the pseudo-readable and invisible quadrants, because those are the ones where nobody is looking. A program that only funds research on interpretability addresses the first and leaves the other three untouched.
+
+This is also why the typology is not academic housekeeping. Each quadrant needs a different instrument, and the instruments are not interchangeable. A quota buys time for the temporary gap. A defense buys safety for the principled one. Neither does anything about a fluent output that nobody checked.
+
+\section{A New Object of Study}
+
+The sciences have had one object: the world, given to observation. Instruments changed what could be observed, and theories changed what counted as an observation, but the object itself stayed put. What is new is that a second object now sits between us and the first one.
+
+\subsection{Nature, and nature after compression}
+
+A trained model is a compression of regularities drawn from data about the world. The compression is lossy, in general not invertible, and produced by a process that nobody specified in detail. What comes out of it is not the world, and it is not merely an opinion about the world. It is the world after a transform that no one wrote down.
+
+That changes what it means to learn from a result. Reading a measurement is reading the world through an instrument whose distortions have been characterised. Reading a model's output is reading the world through a transform whose distortions have not been characterised, and often cannot be characterised in advance. The methodological task is therefore neither verification, which asks whether the output is true, nor trust, which asks whether to act on it. It is decompression: recovering, in a form that can be taught, the regularity for which the output is evidence.
+
+The object is awkward in a way that rocks are not: it responds to being studied, and it is rebuilt on a cycle of months. Neither feature exempts us. Medicine studied a body that responded to treatment, and meteorology studies an atmosphere that cannot be held still.
+
+There is a reflex that treats this as a demotion. If the machine finds the regularities and we transcribe them, the human role becomes clerical, and the joke in research departments is that the mathematician now works for the model.
+
+The reflex gets the arithmetic wrong. Automating production does not remove the demand for comprehension, it creates it, because output that nobody can digest is not usable output. The work does not disappear. It moves, and it moves toward the part that was always harder. Software is already there. Programmers write less code than they did a few years ago and spend more of their time reading, reviewing, integrating, and deciding what the system should do. The job title did not change; the activity did. What replaces writing is not idleness but co-construction, in which the person supplies the intent, the constraints, and the judgment about what counts as working, and the machine supplies the draft.
+
+Some of the work does stop being work. A rough frontend, a routine integration, a boilerplate service: each was a job, and each is becoming something a machine does adequately, which means it stops being a job. The floor rises, and what sits above the floor is work that requires someone to decide what should exist, to judge whether it works, and to explain why.
+
+That is why the argument for comprehension infrastructure is a distributional argument as well as an epistemic one. If the work that remains is comprehension work, then the capacity to comprehend decides who has a place in it. A society that treats understanding as a private accomplishment will find that it has quietly rationed the remaining work.
+
+The category error is older than AI. Studying nature has never been felt as servility, although nature is not our equal and does not care whether we understand it. The indignity appears only once the object is recast as a rival.
+
+\subsection{What empirical medicine knew about this}
+
+Early medicine was effective long before it was intelligible. Willow bark eased pain, foxglove steadied a failing heart, inoculation reduced smallpox, and none of it required a theory of why. For centuries the practice was empirical in the strict sense: an intervention was kept because it worked, and the mechanism was unknown and often described wrongly.
+
+That arrangement saved lives, and it had hard limits. It could not predict which new intervention would work, could not improve a remedy except by trial, could not explain its failures, and could not defend itself against worthless treatments that happened to be fashionable.
+
+What changed was not a decision to value theory over practice. It was the construction of instruments for turning ``it works'' into ``here is why'': anatomy, then pathology, then chemistry, then the controlled trial. Each was an organ of comprehension, and each made the next one possible. Medicine did not become more philosophical. It became able to derive new interventions, anticipate side effects, and discard remedies that had never worked.
+
+The parallel is not that AI is willow bark. The parallel is that a domain can be effective and opaque at the same time, that this state can persist for a long while, and that the way out is a matter of building instruments rather than resolving to be cleverer.
+
+\subsection{Why decompression is not verification}
+
+Verification asks whether an output is correct, and it terminates in a verdict. Decompression asks what regularity the output is evidence for, and it terminates in a claim that someone can teach. A verifier can be automated, because success is a check another machine can run. A decompression cannot, because its output must be intelligible to people who were not present when it was produced.
+
+This is also why the hope that models will explain themselves fails in a specific way. An explanation produced by the same system is another output of the same transform. It can be accurate, useful, and still not a decompression. It is a re-compression, and the reader has no way to tell a good one from a bad one, because both arrive in the same voice. The difference matters when the explanation is wrong, because a wrong explanation from inside the transform is indistinguishable, to a reader, from a right one.
+
+\subsection{What extraction buys}
+
+Suppose a system finds a regularity that no human has found. Two things can be done with it. The regularity can be consumed, in which case the world receives one prediction. Or it can be extracted, in which case the world receives the prediction plus the ability to generate the next one.
+
+Consumption is bounded by the number of questions the user can formulate. Extraction is bounded by nothing in particular, because a principle can be applied by people who never had access to the model that produced it. Since problems are unbounded and results are not, extraction dominates over any horizon long enough to matter.
+
+There is a second difference, and it is the one that matters for institutions. A result that lives only inside a model dies with the model. It vanishes when the weights are deprecated, the company fails, the API changes, or the generation that built it moves on. A principle that has been written down, taught, and criticised survives all four. Civilisations accumulate what they can teach, and very little else.
+
+The choice between using these systems and learning from them is therefore not a choice between convenience and rigour. It is a choice about whether the gains are stored.
+
+\subsection{Comprehension is a capacity, not a ceiling}
+
+The strongest objection to this program is that some knowledge cannot be compressed into human concepts at all. The objection is stated in the wrong tense.
+
+``Human-comprehensible'' is not a fixed set that we consult and then discover we have exceeded. It has expanded repeatedly, each time by building a representational technology rather than by growing a larger brain. Positional notation made arithmetic tractable for ordinary people. The telescope made a heliocentric solar system visible to the eye. Calculus made motion computable. Statistical notation made populations thinkable as objects. Formal proof made it possible to check reasoning that no one could hold in mind at once.
+
+Each of these looked like an impossibility from the near side. Each turned out to be an instrument. The correct inference from ``we cannot currently understand X'' is therefore not that X lies beyond us, but that we have not built the instrument yet.
+
+That inference carries an obligation, and it is the strongest normative claim in this paper. If comprehension is a capacity, then failing to build it is not a limitation we suffer. It is a dependence we choose.
+
+\section{Decomposability and the Scapegoat}
+
+\subsection{The premise of blame}
+
+Every form of accountability rests on the same premise: the person held responsible could have done otherwise. The premise is not a moral decoration. It requires three things at once. The person knew what they were doing, they could foresee the consequences, and they had the power to prevent them. All three are forms of comprehension.
+
+This is among the oldest ideas in the philosophy of responsibility. Aristotle treats knowledge of the particulars as a condition of voluntary action.\citep{aristotle} \citet{hart1968} calls the modern legal version the fair opportunity condition:\citep{hart1968} punishment is justified only where the agent had a fair chance to conform. Where the chance was absent, the machinery of blame still runs, but it is no longer doing the work it was designed to do. The philosophy of technology has a name for the result, the responsibility gap\citep{matthias2004}, and public administration has another, the problem of many hands\citep{thompson1980}.
+
+\subsection{What AI breaks}
+
+A common objection at this point is that systems have always been too complex for one person to understand. Operating systems, air traffic networks, and central banks are not comprehended by any individual. If accountability worked before, why should it fail now?
+
+The answer is that complexity was carried by division of labour. No one understood the whole system, but each segment had an owner who understood that segment, and the property that mattered was not individual comprehension but the guarantee that every segment had someone who could say what it did. That guarantee is what made the chain walkable. When something broke, you could move backwards link by link until you reached a person who could say, here, this is what I thought and why.
+
+AI removes that guarantee. Consider the three links that matter most in a modern deployment. Model weights: after training, they are a matrix of numbers that no one reads. Training data: billions of documents that no one has read. Emergent behaviour after deployment: the same input produces different outputs under different context, and the mapping is not documented anywhere. These three links are the middle of the chain, and all three are unowned in the precise sense that no person could have acted otherwise at that link.
+
+Once the chain has an unowned region, it cannot be reassembled.
+
+\subsection{Two ownership structures}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2_chain.pdf}
+  \caption{The same causal chain under two ownership structures. Top: each link has a person who could have acted otherwise, so blame can land on a segment. Bottom: the middle three links are a region rather than a person, so blame travels to the nearest identifiable individual.}
+  \label{fig:2}
+\end{figure*}
+
+In the top panel, blame has somewhere to land, and the question ``what did you know'' has an answer. In the bottom panel, the blameworthy part of the chain is a region with no occupants, and the nearest identifiable person is the one at the end who pressed the release button. That person did not write the code, did not choose the data, and cannot explain the weights.
+
+The standard objection is that this person is still responsible for reviewing what they shipped. The objection is reasonable in a world where review is possible. It becomes a way of assigning blame for a task that could not be performed. The standard response is a review gate: a more senior engineer signs off before the change ships. That is a real control, and it is also an admission. If review by a senior engineer is needed because the author cannot evaluate the output, the problem has moved up a level rather than gone away, and the reviewer is now the one who cannot explain the line.
+
+\subsection{Why private accountability is worse than public}
+
+Accountability used to be public. Courts published opinions, regulators published findings, accident investigators published reports. Each produced a record, and the record was reusable: the next organization could read what went wrong.
+
+AI accountability is drifting into private channels. An internal investigation, a performance review, a negotiated departure. None of it produces a record, a precedent, or general deterrence. We will not learn what happened inside a company after its model caused a serious harm. The disposition is invisible, and invisibility is the point.
+
+The loss is to the field. Public accountability has a byproduct nobody designed: it manufactures shared knowledge about failure. Private accountability manufactures nothing.
+
+\subsection{The loop}
+
+Scapegoating destroys the conditions for its own correction. People who expect to be blamed do not report incidents, and near misses go unreported entirely. Reporting is the raw material of comprehension: you cannot build a picture of failure modes from cases you never hear about. Aviation, nuclear power, and anaesthesiology all arrived at the same answer, which is that immunity has to come before data\citep{reason1997}.
+
+The result is a loop. Blame produces silence, silence produces ignorance, ignorance produces more failures, and more failures produce more blame. Each turn makes the system less legible to the people responsible for it.
+
+\subsection{What the law does instead}
+
+If accountability cannot be maintained, what happens? The question does not need speculation. The last century and a half contains six experiments in exactly this situation, and they converge.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig3_doctrine.pdf}
+  \caption{Six regimes for mass harm, arranged by how much of the causal chain could be established. The left column, where fault liability lives, is empty. No modern mass-harm regime sits there.}
+  \label{fig:3}
+\end{figure}
+
+Workers' compensation replaced proof of an employer's negligence with a no-fault schedule, because industrial accidents were frequent and causation was murky. Price-Anderson\citep{priceanderson1957} capped nuclear liability and concentrated it on the operator, because the consequences exceeded anything a court could attribute. Strict products liability, from Greenman\citep{greenman1963} through the Second Restatement\citep{restatement402a}, dropped the requirement to show a specific negligent act in a system where defects could not be traced to a moment. Market share liability\citep{sindell1980} abandoned the attempt to identify which manufacturer supplied the dose. The vaccine injury programme\citep{vicp1986} replaced tort with an administrative table, and the Montreal Convention\citep{montreal1999} imposed strict liability with a cap.
+
+Six domains, six decades, one move. When the question ``who was at fault'' cannot be answered, the law stops asking it and asks who will pay.
+
+The move is an epistemic adaptation rather than a moral one, and it is honest about its own limits. The trouble is what it does not do. Compensation restores the victim and leaves the system unchanged. Insurance prices a risk without reducing it. Nobody learns anything about the mechanism, because the mechanism was never the object of the proceeding.
+
+If AI harms follow this path, and there is every reason to expect that they will, the endpoint is a world in which AI damage is compensated the way storm damage is compensated. That outcome is survivable. It is also the point at which AI has become weather.
+
+\subsection{The choice and the window}
+
+Two paths are available.
+
+The first continues the drift. Liability becomes strict, then administrative, then insured. Cost is socialized, harm is priced, comprehension is abandoned. The system is stable and nobody understands it.
+
+The second rebuilds decomposability, which means making some part of the chain owned again, so that blame has somewhere to land. That requires investment in comprehension, and the investment has to happen before the insurance regime consolidates.
+
+The window matters because these regimes are sticky. Once a compensation fund exists, the political coalition around it is broad and the incentive to investigate causes is weak. Asking why an accident happened is expensive, and it is unnecessary once the cheque has cleared. A society that has decided to compensate will not fund an inquiry into mechanism, and without inquiry the second path closes.
+
+The argument for acting now concerns institutional lock-in rather than moral urgency.
+
+\section{Four Instruments and What They Borrow}
+
+The instruments below are not proposals for new virtues. Each is a specification of who submits what, to whom, and by when. The test of each is whether an organization could begin using it next quarter.
+
+\subsection{Mechanism audit}
+
+Explainability asks whether a model can account for itself. A mechanism audit asks whether a person can account for the model.
+
+The distinction is not semantic. Explainability is a property of the artifact, and it can be delegated to a tool. A mechanism audit is a property of the organization, and it cannot be delegated to anyone.
+
+The submission has four parts. What causal channel does the system claim to act through? Under what conditions does the claim hold, and where are the boundaries? In what ways is it most likely to fail, and what does failure look like from the outside? If it fails, who bears the cost and how much?
+
+The order is deliberate. The first three require expertise. The fourth does not, and it is the fourth that should set the depth of the other three. A model that informs an internal dashboard and a model that decides loan applications should not receive the same scrutiny. The variable that separates them is who pays when the model is wrong.
+
+Current AI governance runs the other way. Models are tiered by size, by parameter count, or by a risk category whose definition avoids the question of who bears the loss. The first cut of a mechanism audit falls here.
+
+Independence has a further requirement: the reviewer must be non-identical, not merely separate. Two teams using the same data, method, and tooling will make the same mistake and agree about it. Safety engineering calls this common-cause failure, and its remedy has never been more review. It is diversity.
+
+This rules out the most popular current practice. Having one model review another is not independent verification. The two share training data, share biases, and share the surface features that make an argument look sound. Their agreement demonstrates that a corpus is self-consistent. It says nothing about whether the conclusion is true.
+
+The acceptance test can be borrowed from mathematics. Tao's criterion for a digested proof is whether someone can give a talk about it and take questions. The test is hard to fake. A person can produce a polished document, but cannot improvise an answer to a question they did not anticipate.
+
+\subsection{Digestion quota}
+
+If the audit specifies what to submit, the quota specifies how much to spend.
+
+The form is simple. An organization allocates a fixed share of compute and headcount to converting AI output into material that other people can learn from, and the allocation cannot be raided when a deadline approaches.
+
+Markets will not supply this on their own, for three reasons that compound\citep{braynen2026}. Comprehension is a public good: if I understand my system, the benefit accrues to everyone who depends on it, including my competitors and the person who inherits it in three years. The return is delayed: the work is done now and pays off in two years, while evaluation happens quarterly. And the work is invisible: comprehension that was not done never appears on a dashboard, and surfaces only years later as a failure nobody can diagnose.
+
+Add the three together and the result is not a market failure to be corrected at the margin. It is a structural bias toward never doing the work.
+
+This is the weakest of the four instruments, and the reason is worth stating plainly. Any rule of the form ``spend X percent'' decays within two years into documentation that nobody reads. Security training and compliance review have already been through this. The quota cannot stand alone: it guarantees resources, the audit guarantees quality, and each is useless without the other. An audit with no quota has no time to happen; a quota with no audit is a filing cabinet.
+
+\subsection{Incident network}
+
+The first two instruments operate before deployment. This one operates after.
+
+The form is a cross-sector, anonymized, legally protected repository of failure cases.
+
+No-fault reporting is the precondition, not a courtesy. Aviation's most useful institution is not airworthiness certification but the reporting system that lets a pilot describe their own mistake without penalty. The reporting rate is high because the immunity is real. Where reporting carries liability, the data is zero, and it is zero for a rational reason: no one accepts a rule that requires them to produce the evidence for their own punishment.
+
+Cross-sector scope is the second requirement. A single industry's failures look like idiosyncrasies. Pooled, they look like patterns: input distributions drift in the same way everywhere, and over-trust in automation has the same signature in every domain. No single industry generates enough cases to see this.
+
+The third requirement is the one most likely to be missed. The network must share a record format with the audit. If the audit is one form and the network is another, the result is two bureaucracies rather than one infrastructure. The four audit questions should be the four fields of the network record, so that an audit produces a network entry as a byproduct.
+
+That is the difference between infrastructure and a set of rules. Rules sit in parallel. Infrastructure is connected.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig4_loop.pdf}
+  \caption{The four instruments as a single loop. The audit produces the record; the record is the network's input; the network informs who can contest a decision; contestation reveals what needs auditing next.}
+  \label{fig:4}
+\end{figure}
+
+\subsection{Contestability channel}
+
+The first three instruments assume a cooperative organization. This one does not.
+
+The logic is short. Transparency is ex ante: let me understand it and then consent. Contestability is ex post: let me be affected and then object. Where comprehension is unavailable, ex ante transparency cannot be delivered. Ex post contestability can.
+
+Four elements are needed: notice that a decision was automated and on what category of grounds; an entry point for objection that does not require the objector to prove their case first; review by a non-identical party with power to reverse; and a remedy that is more than an apology.
+
+The precedent is older than the technology. The Fair Credit Reporting Act\citep{fcra1970} established this structure in 1970 for a scoring system that consumers have never been able to inspect. Notice, dispute, correction, and annotation. Half a century ago, legislators worked out that you do not need to let people understand a system in order to let them fight it.
+
+The cost argument is what makes this instrument politically feasible. Requiring transparency asks the technology to change, and the change may be impossible. Requiring contestability asks the organization to change a process: an intake, a reviewer, a rule. The second is an order of magnitude cheaper, and it does not depend on how much we understand.
+
+\subsection{The comprehension defense}
+
+The four instruments describe what an organization should do. They do not explain why it would. The answer has to be a change in liability, because that is what has produced every comprehension regime in the historical record.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig5_defense.pdf}
+  \caption{A comprehension defense. Strict liability is the default because fault cannot be proved. Demonstrated comprehension reduces exposure, which gives the audit a price.}
+  \label{fig:5}
+\end{figure}
+
+The design has two parts. Strict liability is the default: harm from an AI system is borne by the producer without the victim having to prove fault, on the ground that fault is not provable and the harm is real. A defense is then available: if the producer can show a valid mechanism audit, maintained and independently reviewed, liability is reduced.
+
+The effect is to make comprehension the price of limited liability. A firm that cannot explain its system pays more than a firm that can. No one has to become more public-spirited. The incentive is ordinary.
+
+The design also solves a problem that the earlier instruments cannot. An audit framed as a compliance obligation will be performed to the standard of the regulator's checklist. An audit framed as a liability shield will be performed to the standard of the firm's own lawyers, which is a higher standard, and it will be maintained, because an expired audit is worse than none.
+
+Other approaches ask more of people than the lever does. Ethics education asks them to resist production pressure. Prohibition asks the regulator to read an artifact that the producer cannot read either. Changing the liability rule asks only that an organisation weigh a cost, and that is the one demand the historical record shows being met.
+
+\subsection{What these borrow}
+
+None of the four instruments is new. The closest analogue is model risk management in banking, where the Federal Reserve's guidance\citep{sr117} decomposes the incomprehension of complex models into inventory, independent validation, continuous monitoring, and governance documentation. That is the mechanism audit under another name, and it is also the warning: the regime is documentation-heavy, its validation is peer validation, and it fails almost entirely for third-party models. SR 11-7 shows that a regime can be built around incomprehension, and that such a regime degrades into attestation once comprehension is absent.
+
+The other transplants are older: no-fault reporting from aviation, post-market surveillance from pharmaceutical regulation, risk assessment from nuclear power, independent inspection from structural engineering, and the morbidity and mortality conference from medicine. The last is the cheapest, needing no legislation and no new agency.
+
+\section{Why This Has to Be Organized}
+
+The argument so far concerns what one organization should do. A natural response is that organizations will do it if it matters. That response fails for structural reasons.
+
+Comprehension is a public good: the benefit of understanding a system accrues to everyone who depends on it, and the cost falls on whoever pays for it. Failure modes are a public good too, and more acute, because a firm that learns how its system breaks has no commercial reason to publish the finding. Capability gaps compound, and the infrastructure that closes them is invisible until it fails. A working comprehension practice emits no signal, so it is the first line cut in a budget cycle and the first thing missed after it is gone.
+
+These four properties point one way. The supply of comprehension cannot be left to firms acting individually, for the same reason that fire departments, building codes, and disease surveillance are not left to firms acting individually.
+
+Three organizational forms operate at different levels. Industry consortia can run the incident network and maintain shared standards, because no single firm can supply a public good. Regulators can attach the audit and the quota to market access, which is how building codes and drug approvals were implemented. Professional bodies can grant the certification that makes an audit credible, which matters most where the state is weak.
+
+The sectors differ in which lever is available. Software comes first, and not because it is the most dangerous: liability is easiest to define there, and the failures are already public. Mathematics is the cleanest testbed, because formal verification gives an unambiguous signal about correctness, so comprehension can be studied separately from truth; the community is already moving, and cannot supply the enforcement, because it has no one to hold liable. Medicine and public policy carry the highest cost and already have the interfaces, in ethics committees, device regulation, morbidity and mortality conferences, administrative law, and judicial review.
+
+Five things follow. A mechanism audit for every deployed system: the causal channel it claims, its scope conditions, its likely failure modes, and who bears the cost. A fixed share of compute and headcount reserved for turning output into material someone else can learn from. A cross-sector incident network, with immunity for reporting and a record format shared with the audit. For anyone affected by an automated decision, notice, objection, independent review, and a remedy. And strict liability by default, reduced only by demonstrated comprehension. The first four are within reach of a single industry; the fifth needs legislation, and it makes the other four pay.
+
+\section{Objections}
+
+The objection from innovation is that comprehension requirements slow deployment, and that slower deployment forfeits advantage. It assumes the alternative is fast. The alternative is a sequence of failures that consume engineering capacity, destroy trust, and produce regulatory responses blunter than anything proposed here. The comparison that matters is the cost of understanding now against the cost of not understanding later, and the second compounds.
+
+The objection from self-explanation is that models can describe their own reasoning, and the descriptions are improving. A system that explains itself is still a system making a claim about itself, and the failure mode is plausibility without falsifiability. Self-explanation is an input to an audit; it cannot be the audit.
+
+The objection from gatekeeping would hold if the requirement were explanatory comprehension, which would restrict participation to people with the relevant training. The requirement is operational comprehension, and its fourth question, who bears the cost, can be asked by anyone affected. The mechanism audit is one of the few quality regimes in which the least expert participant holds the most important question.
+
+The objection from bureaucracy is fair about the digestion quota, which is the instrument most likely to rot. The test that matters is whether an instrument changes what someone can be held to. A record someone can be questioned about is not a filing, and only the first is worth defending.
+
+\section{Conclusion}
+
+AI systems are acquiring the epistemic status of nature: opaque, statistical, not derivable from first principles. Accepting that is realism. Granting them the political status of nature is a different move, and it should be refused. Natural events have no author, no appeal, and no one to hold responsible. Models have all three. Treating an artifact as a condition is a decision to stop asking, and it is a decision made by default whenever the alternative is expensive.
+
+The price of refusing that default is comprehension, which markets will not supply on their own. Every regime that has supplied it was built on liability: someone paid for not understanding, and the payment was structured so that understanding came cheaper. That is the proposal here. Make comprehension the price of limited liability, and build the instruments that let an organization demonstrate it.
+
+The failure to understand is not the end of responsibility. It is where responsibility moves, and it is where a civilisation decides what it will keep. A result that exists only inside a model disappears with the model, and the model's lifespan is measured in years. A principle that has been written down, taught, argued over, and applied by people who never met the system survives all of that. What we extract from these systems, and whether we build the means to extract it while extraction is still cheap, will decide whether the next century inherits a lamp or a body of knowledge.
+
+
+
+{\footnotesize
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+}
+
+\end{document}

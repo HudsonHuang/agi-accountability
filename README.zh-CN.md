@@ -5,6 +5,7 @@
 *[English](README.md) | 中文*
 
 **论文：**[not-a-competitor.pdf](not-a-competitor.pdf)，10 页。Zhongyi Huang，2026 年 11 月。
+**源码：**[src/](src/)，LaTeX 和图。**授权：**CC BY 4.0。
 
 ## 处境
 
@@ -65,3 +66,11 @@ AI 把这个保证拿掉了。权重、训练数据、部署之后涌现的行�
 AGI 不是对手。它更像医学拿到解剖学之前的身体：有效、不透明，而且在有人造出工具之前，只能靠试错改进。位值制、望远镜、微积分、形式证明，每一样从近处看都像不可能。
 
 我们从中提取什么，以及能不能趁提取还便宜的时候把工具造出来，决定下一个世纪继承到的是一盏灯，还是一套知识。
+
+## 文件
+
+- `not-a-competitor.pdf`：论文。
+- `src/`：LaTeX 源码、五张图、预编译好的参考文献。`tectonic -X compile main-arxiv.tex`，或者整个文件夹丢进 Overleaf。
+- `README.zh-CN.md`、`CITATION.cff`、`llms.txt`、`AGENTS.md`。
+
+授权是 CC BY 4.0。引用它、拿去教、拿来找我辩论，都行。

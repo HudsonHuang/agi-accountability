@@ -5,6 +5,7 @@
 *English | [中文](README.zh-CN.md)*
 
 **Paper:** [not-a-competitor.pdf](not-a-competitor.pdf), 10 pages. Zhongyi Huang, November 2026.
+**Source:** [src/](src/), LaTeX and figures. **License:** CC BY 4.0.
 
 ## The situation
 
@@ -65,3 +66,11 @@ The reflex says that if the machine finds the regularities, the human role shrin
 AGI is not a competitor. It is closer to the body medicine studied before it had anatomy: effective, opaque, and impossible to improve beyond trial and error until somebody builds the instruments. Positional notation, the telescope, calculus, and formal proof each looked impossible from the near side.
 
 What we extract, and whether we build the means to extract it while extraction is still cheap, decides whether the next century inherits a lamp or a body of knowledge.
+
+## Files
+
+- `not-a-competitor.pdf`: the paper.
+- `src/`: LaTeX source, five figures, pre-built bibliography. `tectonic -X compile main-arxiv.tex`, or upload the folder to Overleaf.
+- `README.zh-CN.md`, `CITATION.cff`, `llms.txt`, `AGENTS.md`.
+
+The license is CC BY 4.0. Quote it, teach it, argue with it.

@@ -1,0 +1,297 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{24}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[pri(1957)]%
+        {priceanderson1957}
+ \bibinfo{year}{1957}\natexlab{}.
+\newblock \bibinfo{title}{Price-Anderson Act}.
+\newblock
+\newblock
+\newblock
+\shownote{Pub. L. 85-256}.
+
+
+\bibitem[gre(1963)]%
+        {greenman1963}
+ \bibinfo{year}{1963}\natexlab{}.
+\newblock \bibinfo{title}{Greenman v. Yuba Power Products, Inc.}
+\newblock
+\newblock
+\newblock
+\shownote{59 Cal. 2d 57}.
+
+
+\bibitem[res(1965)]%
+        {restatement402a}
+ \bibinfo{year}{1965}\natexlab{}.
+\newblock \bibinfo{title}{Restatement (Second) of Torts \S402A}.
+\newblock
+\newblock
+
+
+\bibitem[fcr(1970)]%
+        {fcra1970}
+ \bibinfo{year}{1970}\natexlab{}.
+\newblock \bibinfo{title}{Fair Credit Reporting Act}.
+\newblock
+\newblock
+\newblock
+\shownote{15 U.S.C. \S1681}.
+
+
+\bibitem[sin(1980)]%
+        {sindell1980}
+ \bibinfo{year}{1980}\natexlab{}.
+\newblock \bibinfo{title}{Sindell v. Abbott Laboratories}.
+\newblock
+\newblock
+\newblock
+\shownote{26 Cal. 3d 588}.
+
+
+\bibitem[vic(1986)]%
+        {vicp1986}
+ \bibinfo{year}{1986}\natexlab{}.
+\newblock \bibinfo{title}{National Childhood Vaccine Injury Act}.
+\newblock
+\newblock
+\newblock
+\shownote{42 U.S.C. \S300aa-1}.
+
+
+\bibitem[mon(1999)]%
+        {montreal1999}
+ \bibinfo{year}{1999}\natexlab{}.
+\newblock \bibinfo{title}{Convention for the Unification of Certain Rules for
+  International Carriage by Air}.
+\newblock
+\newblock
+\newblock
+\shownote{Montreal Convention}.
+
+
+\bibitem[Aristotle(1908)]%
+        {aristotle}
+\bibfield{author}{\bibinfo{person}{Aristotle}.}
+  \bibinfo{year}{1908}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Nicomachean Ethics}}.
+\newblock \bibinfo{publisher}{Clarendon Press}.
+\newblock
+\newblock
+\shownote{Book III. Trans. W. D. Ross}.
+
+
+\bibitem[{Board of Governors of the Federal Reserve System}(2011)]%
+        {sr117}
+\bibfield{author}{\bibinfo{person}{{Board of Governors of the Federal Reserve
+  System}}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \bibinfo{title}{Supervisory Guidance on Model Risk Management}.
+\newblock
+\newblock
+\newblock
+\shownote{SR Letter 11-7}.
+
+
+\bibitem[Braynen(2026)]%
+        {braynen2026}
+\bibfield{author}{\bibinfo{person}{Will Braynen}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Noetic Debt: How Much Discovery Should We Trade for
+  Understanding?}. In \bibinfo{booktitle}{\emph{NeurIPS 2026 Workshop on AI and
+  Science}}.
+\newblock
+
+
+\bibitem[Evans and Duede(2025)]%
+        {evans2025}
+\bibfield{author}{\bibinfo{person}{James Evans} {and} \bibinfo{person}{Eamon
+  Duede}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{After Science}.
+\newblock \bibinfo{journal}{\emph{Science}} \bibinfo{volume}{390},
+  \bibinfo{number}{6774} (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Hart(1968)]%
+        {hart1968}
+\bibfield{author}{\bibinfo{person}{H.~L.~A. Hart}.}
+  \bibinfo{year}{1968}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Punishment and Responsibility: Essays in
+  the Philosophy of Law}}.
+\newblock \bibinfo{publisher}{Oxford University Press},
+  \bibinfo{address}{Oxford}.
+\newblock
+
+
+\bibitem[Koren(2026)]%
+        {koren2026}
+\bibfield{author}{\bibinfo{person}{Moran Koren}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Theorist Toolbox: A Verified Protocol for
+  {LLM}-Assisted Economic Theory}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2606.22337}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Lucas(1976)]%
+        {lucas1976}
+\bibfield{author}{\bibinfo{person}{Robert~E. Lucas}.}
+  \bibinfo{year}{1976}\natexlab{}.
+\newblock \showarticletitle{Econometric Policy Evaluation: A Critique}.
+\newblock \bibinfo{journal}{\emph{Carnegie-Rochester Conference Series on
+  Public Policy}}  \bibinfo{volume}{1} (\bibinfo{year}{1976}),
+  \bibinfo{pages}{19--46}.
+\newblock
+
+
+\bibitem[MacKenzie(2006)]%
+        {mackenzie2006}
+\bibfield{author}{\bibinfo{person}{Donald MacKenzie}.}
+  \bibinfo{year}{2006}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{An Engine, Not a Camera: How Financial
+  Models Shape Markets}}.
+\newblock \bibinfo{publisher}{MIT Press}, \bibinfo{address}{Cambridge, MA}.
+\newblock
+
+
+\bibitem[Matthias(2004)]%
+        {matthias2004}
+\bibfield{author}{\bibinfo{person}{Andreas Matthias}.}
+  \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{The Responsibility Gap: Ascribing Responsibility
+  for the Actions of Learning Automata}.
+\newblock \bibinfo{journal}{\emph{Ethics and Information Technology}}
+  \bibinfo{volume}{6}, \bibinfo{number}{3} (\bibinfo{year}{2004}),
+  \bibinfo{pages}{175--183}.
+\newblock
+
+
+\bibitem[Reason(1997)]%
+        {reason1997}
+\bibfield{author}{\bibinfo{person}{James Reason}.}
+  \bibinfo{year}{1997}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Managing the Risks of Organizational
+  Accidents}}.
+\newblock \bibinfo{publisher}{Ashgate}, \bibinfo{address}{Aldershot}.
+\newblock
+
+
+\bibitem[Sinnott et~al\mbox{.}(2026)]%
+        {sinnott2026}
+\bibfield{author}{\bibinfo{person}{John~T. Sinnott}, \bibinfo{person}{Yalitza
+  Martinez}, {and} \bibinfo{person}{Yumeng Zhang}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Approaching the Cognitive Horizon: Recognizing the
+  Limits of Human Comprehension in Advanced {AI} Systems}.
+\newblock \bibinfo{journal}{\emph{AI and Ethics}}  \bibinfo{volume}{6}
+  (\bibinfo{year}{2026}), \bibinfo{pages}{17}.
+\newblock
+
+
+\bibitem[Star(1999)]%
+        {star1999}
+\bibfield{author}{\bibinfo{person}{Susan~Leigh Star}.}
+  \bibinfo{year}{1999}\natexlab{}.
+\newblock \showarticletitle{The Ethnography of Infrastructure}.
+\newblock \bibinfo{journal}{\emph{American Behavioral Scientist}}
+  \bibinfo{volume}{43}, \bibinfo{number}{3} (\bibinfo{year}{1999}),
+  \bibinfo{pages}{377--391}.
+\newblock
+
+
+\bibitem[Tao(2026)]%
+        {tao2026a}
+\bibfield{author}{\bibinfo{person}{Terence Tao}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Math 2.0}.
+\newblock
+\newblock
+\newblock
+\shownote{Public lecture, Caltech, 9 October 2026.
+  \url{https://terrytao.wordpress.com/2026/10/10/math-2-0/}}.
+
+
+\bibitem[Thompson(1980)]%
+        {thompson1980}
+\bibfield{author}{\bibinfo{person}{Dennis~F. Thompson}.}
+  \bibinfo{year}{1980}\natexlab{}.
+\newblock \showarticletitle{Moral Responsibility of Public Officials: The
+  Problem of Many Hands}.
+\newblock \bibinfo{journal}{\emph{American Political Science Review}}
+  \bibinfo{volume}{74}, \bibinfo{number}{4} (\bibinfo{year}{1980}),
+  \bibinfo{pages}{905--916}.
+\newblock
+
+
+\bibitem[Unceta et~al\mbox{.}(2026)]%
+        {unceta2026}
+\bibfield{author}{\bibinfo{person}{Irene Unceta}, \bibinfo{person}{Paula
+  Sub{\'i}as-Beltr{\'a}n}, {and} \bibinfo{person}{Oriol Pujol}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{The Epistemic Debt of Generative {AI}}.
+\newblock \bibinfo{journal}{\emph{Nature Machine Intelligence}}
+  \bibinfo{volume}{8} (\bibinfo{year}{2026}), \bibinfo{pages}{1328--1330}.
+\newblock
+
+
+\bibitem[{Veracode}(2026)]%
+        {veracode2026}
+\bibfield{author}{\bibinfo{person}{{Veracode}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{2026 {GenAI} Code Security Report}}.
+\newblock \bibinfo{type}{{T}echnical {R}eport}.
+  \bibinfo{institution}{Veracode}.
+\newblock
+\newblock
+\shownote{July 2026, with Fall 2026 update}.
+
+
+\bibitem[Wei(2025)]%
+        {wei2025}
+\bibfield{author}{\bibinfo{person}{Jason Wei}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Asymmetry of Verification and Verifier's Law}.
+\newblock
+\newblock
+\newblock
+\shownote{\url{https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law}}.
+
+
+\end{thebibliography}

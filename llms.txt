@@ -1,0 +1,28 @@
+# Not a Competitor
+
+> A ten-page paper by Zhongyi Huang (2026) arguing that comprehension, not containment, is the price of limited liability for AI systems, and that AGI is a new object of study rather than a competitor.
+
+Canonical URL: https://github.com/HudsonHuang/not-a-competitor
+License: CC BY 4.0
+
+## What the paper argues
+
+- Comprehension is upstream of verification, because a verifier checks a specification and producing that specification takes understanding.
+- Comprehension is upstream of accountability, because blame needs a person who could have acted otherwise.
+- Comprehension fails in four distinct ways, and each needs a different instrument.
+- A trained model is a lossy compression of the world made by a transform nobody wrote down. The methodological task is decompression, not verification.
+- Weights, training data and post-deployment behaviour are three links in the causal chain where no person could have acted otherwise, so blame travels to the nearest identifiable person.
+- The law has handled this six times before, and every time it switched from who was at fault to who pays.
+- The proposal: mechanism audit, digestion quota, cross-sector incident network, contestability channel, and strict liability by default reduced only by demonstrated comprehension.
+
+## Files
+
+- [README.md](https://github.com/HudsonHuang/not-a-competitor/blob/main/README.md): the argument in about 950 words, in English.
+- [README.zh-CN.md](https://github.com/HudsonHuang/not-a-competitor/blob/main/README.zh-CN.md): the same in Chinese.
+- [not-a-competitor.pdf](https://github.com/HudsonHuang/not-a-competitor/blob/main/not-a-competitor.pdf): the paper, ten pages, ACM sigconf format.
+- [src/](https://github.com/HudsonHuang/not-a-competitor/tree/main/src): LaTeX source, figures and pre-built bibliography. Compile with `tectonic -X compile main-arxiv.tex` or upload to Overleaf.
+- [CITATION.cff](https://github.com/HudsonHuang/not-a-competitor/blob/main/CITATION.cff): machine-readable citation.
+
+## Citation
+
+Huang, Zhongyi. 2026. *Not a Competitor: Learning from AGI Without Trusting It.* https://github.com/HudsonHuang/not-a-competitor

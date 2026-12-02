@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you cite this paper, the metadata below is what to use."
+title: "Not a Competitor: Learning from AGI Without Trusting It"
+abstract: "AI systems produce results their users cannot check. Institutions respond by containing the damage rather than understanding the system. This paper argues that comprehension is upstream of both verification and accountability, that a trained model is a compression of the world produced by a transform nobody wrote down, and that demonstrated comprehension should become the price of limited liability."
+authors:
+  - family-names: Huang
+    given-names: Zhongyi
+year: 2026
+month: 11
+type: article
+license: CC-BY-4.0
+repository-code: "https://github.com/HudsonHuang/not-a-competitor"
+url: "https://github.com/HudsonHuang/not-a-competitor"
+keywords:
+  - AI accountability
+  - AI governance
+  - comprehension
+  - AI liability
+  - decomposability
+  - AGI
+  - mechanism audit
